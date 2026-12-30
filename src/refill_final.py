@@ -19,8 +19,10 @@ sys.path.insert(0, str(HERE))
 import evaluate as ev  # noqa: E402
 from harmonic import refill_region  # noqa: E402
 
-spec = importlib.util.spec_from_file_location(
-    "fit3135", HERE / "scrollphase_repair_3135" / "fit.py")
+_FIT = HERE / "vendor" / "scrollphase_repair_3135" / "fit.py"
+if not _FIT.exists():
+    _FIT = HERE / "scrollphase_repair_3135" / "fit.py"
+spec = importlib.util.spec_from_file_location("fit3135", _FIT)
 fit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fit)
 
