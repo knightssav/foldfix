@@ -50,7 +50,7 @@ Full records: `RESULTS.md` (stage 1: localizer, controls, scan), `RESULTS2.md` (
    - y.tif `f125923a504ba14bfcd6296a57bfaf421dfec0b9cfd2d01921fc3221c8a45009`
    - z.tif `200d2a8f9f3d6287a27ad4418b9ba7f4a9094d9d058ca5d1c8e437d55076b118`
 2. `controls.py` — synthetic controls; `regen_3120.py` — regenerate the #3120 original output (`stripe_repair_47f03ad.py` is PR #3120's code at that commit, included for reproduction); `scan_june.py` — scan at the committed threshold; `build_mask.py`, `finalize_mask.py`, `refill_final.py`, `witness.py`, `rescan.py`, `geometry_eval.py` — the fix and its proofs. Stage-3 experiments: `harmonic.py`, `leaveout2.py`, `run_variant.py`, `escalate.py`, `evaluate.py`.
-3. The refill loads Scrollphase Repair's geometry stage from a checkout of `sa6ag9/villa` branch `scrollphase-repair-1.0.0` placed at `scrollphase_repair_3135/` beside the scripts (PR #3135's code, our own earlier submission).
+3. The refill loads Scrollphase Repair's geometry stage from the **vendored copy included in this package** at `vendor/scrollphase_repair_3135/fit.py` (byte-identical to `sa6ag9/villa` branch `scrollphase-repair-1.0.0`, `scripts/scrollphase-repair/fit.py`; SHA-256 and attribution in `vendor/VENDOR.md`). No second checkout is needed; the scripts fall back to a sibling `scrollphase_repair_3135/` checkout if the vendored copy is absent.
 
 Dependencies: Python 3, NumPy, SciPy, Pillow. CPU only.
 
