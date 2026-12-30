@@ -178,6 +178,24 @@ edge effects, and 12 of the cluster's 27 — leaving 9 cluster quads
 the 9 excluded degenerate quads. The cluster is reported as a
 candidate that FoldFix reduces but does not clear.
 
+## Addendum — vendoring (Knights' stage-2 review, PR #172)
+
+Knights verified the entry ("FoldFix is a complete Progress Prize
+entry: catch, correct, proof") and flagged one cold-reproduction
+friction: the refill needed a second checkout for #3135's `fit.py`.
+Adopted: `fit.py` — the only #3135 module FoldFix calls, and
+self-contained (stdlib + NumPy + SciPy) — is vendored at
+`vendor/scrollphase_repair_3135/fit.py`, byte-identical to
+`sa6ag9/villa` branch `scrollphase-repair-1.0.0` (SHA-256
+`d5c95b5f690dafbafe1d6e9308232d22068ea814db70ac2367aa4604ca6a49b7`;
+attribution in `vendor/VENDOR.md`). All five loader sites
+(`refill.py`, `refill_final.py`, `geometry_eval.py`, `leaveout2.py`,
+`run_variant.py`) prefer the vendored copy and fall back to the
+sibling checkout. Cold test: with the sibling checkout renamed
+away, `refill_final.py` + `geometry_eval.py` reproduced every final
+number exactly (521 / 18 flags, GT det 33.36604309082031, leave-out
+plate 0.3103846463273031, witness 0 / 0).
+
 ## Files
 
 - `STAGE3-RULES.md` — the pre-commitment. `harmonic.py` — harmonic
@@ -191,4 +209,5 @@ candidate that FoldFix reduces but does not clear.
   `refill_final_report.json` + `gt_final.json` — the shipped
   configuration and its canonical outputs (`june_fixed/`,
   `witness_report.json`, `rescan_report.json`,
-  `june_flags_fixed.npz`).
+  `june_flags_fixed.npz`). `vendor/` — the vendored #3135 geometry
+  stage (see Addendum).
